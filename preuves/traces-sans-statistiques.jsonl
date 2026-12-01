@@ -1,0 +1,6 @@
+{"t": 1796137337.187, "type": "modele", "etape": 1, "jetons": 547, "duree_ms": 47276, "appels": ["lister_fichiers"], "texte": ""}
+{"t": 1796137337.19, "type": "outil", "nom": "lister_fichiers", "arguments": {}, "resultat": "notes.csv"}
+{"t": 1796137342.504, "type": "modele", "etape": 2, "jetons": 585, "duree_ms": 5314, "appels": ["lire_fichier"], "texte": ""}
+{"t": 1796137342.509, "type": "outil", "nom": "lire_fichier", "arguments": {"nom": "notes.csv"}, "resultat": "eleve,maths,physique,informatique\nAlice,14,12,16\nBilal,17,15,13\nChloé,12,14,18\nDavid,9,11,12\nEmma,16,17,15\nFarid,11,10,14\nInès,18,16,17\nJules,13,13,11\n"}
+{"t": 1796137356.769, "type": "modele", "etape": 3, "jetons": 740, "duree_ms": 14259, "appels": [], "texte": "L'élève avec la meilleure moyenne en maths est Inès, avec 18. Elle dépasse de 3 points la moyenne de la classe en maths."}
+{"t": 1796137356.771, "type": "fin", "arret": "reponse", "etapes": 3, "jetons": 1872}

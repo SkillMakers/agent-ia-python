@@ -1,0 +1,6 @@
+{"t": 1796137382.054, "type": "modele", "etape": 1, "jetons": 672, "duree_ms": 25278, "appels": ["lister_fichiers"], "texte": ""}
+{"t": 1796137382.056, "type": "outil", "nom": "lister_fichiers", "arguments": {}, "resultat": "notes.csv"}
+{"t": 1796137388.857, "type": "modele", "etape": 2, "jetons": 717, "duree_ms": 6800, "appels": ["statistiques"], "texte": ""}
+{"t": 1796137388.861, "type": "outil", "nom": "statistiques", "arguments": {"nom": "notes.csv", "colonne": "maths"}, "resultat": "colonne maths, 8 lignes : moyenne 13.75, maximum 18 (Inès), minimum 9 (David)"}
+{"t": 1796137400.7, "type": "modele", "etape": 3, "jetons": 802, "duree_ms": 11837, "appels": [], "texte": "Inès a la meilleure moyenne en maths, avec 18, ce qui dépasse la moyenne de la classe (13,75) de 4,25 points."}
+{"t": 1796137400.701, "type": "fin", "arret": "reponse", "etapes": 3, "jetons": 2191}

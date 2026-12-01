@@ -1,0 +1,48 @@
+Python 3.15.1
+
+--- 1a. Le vrai modèle (qwen3:4b-instruct, Ollama en local, température 0), sans l'outil statistiques (calculer seulement)
+question : Quel élève a la meilleure moyenne en maths, et de combien dépasse-t-il la moyenne de la classe ?
+[étape 1] modèle -> lister_fichiers (547 jetons, 4313 ms)
+           lister_fichiers({}) -> 'notes.csv'
+[étape 2] modèle -> lire_fichier (585 jetons, 6217 ms)
+           lire_fichier({'nom': 'notes.csv'}) -> 'eleve,maths,physique,informatique\nAlice,14,12,16\nBilal,17,15,13\nChloé,'
+[étape 3] modèle -> réponse finale (743 jetons, 17199 ms)
+[fin] arret=reponse, etapes=3, jetons=1875
+réponse : L'élève avec la meilleure moyenne en maths est Inès, avec 18. Elle dépasse de 3 points la moyenne de la classe en maths (15).
+arrêt : reponse, 3 étapes, 1875 jetons
+jetons par étape : 547 · 585 · 743
+
+--- 1b. Le vrai modèle (qwen3:4b-instruct, Ollama en local, température 0), avec l'outil statistiques
+question : Quel élève a la meilleure moyenne en maths, et de combien dépasse-t-il la moyenne de la classe ?
+[étape 1] modèle -> lister_fichiers (672 jetons, 32576 ms)
+           lister_fichiers({}) -> 'notes.csv'
+[étape 2] modèle -> statistiques (717 jetons, 8172 ms)
+           statistiques({'nom': 'notes.csv', 'colonne': 'maths'}) -> 'colonne maths, 8 lignes : moyenne 13.75, maximum 18 (Inès), minimum 9 '
+[étape 3] modèle -> réponse finale (802 jetons, 16243 ms)
+[fin] arret=reponse, etapes=3, jetons=2191
+réponse : Inès a la meilleure moyenne en maths, avec 18, ce qui dépasse la moyenne de la classe (13,75) de 4,25 points.
+arrêt : reponse, 3 étapes, 2191 jetons
+jetons par étape : 672 · 717 · 802
+
+--- 2. Un modèle qui répète le même appel (modèle simulé)
+sans garde-fou (limite de secours à 50) : 50 appels au modèle, aucune réponse
+avec garde-fous : arrêt « repetition » après 3 étapes
+message : Arrêt : le modèle répète le même appel.
+
+--- 3. Les erreurs sont renvoyées au modèle (modèle simulé)
+moyenne({'colonne': 'maths'})
+   -> Erreur : l'outil « moyenne » n'existe pas. Outils disponibles : lister_fichiers, lire_fichier, statistiques, ecrire_rapport, calculer.
+lire_fichier({'fichier': 'notes.csv'})
+   -> Erreur : argument manquant : nom ; argument inconnu : fichier.
+lire_fichier({'nom': '../main.py'})
+   -> Erreur : accès refusé : « ../main.py » est hors du dossier autorisé
+calculer({'expression': "__import__('os').system('dir')"})
+   -> Erreur : expression refusée : seuls les nombres, + - * / et les parenthèses sont permis
+ecrire_rapport({'nom': 'bilan.txt', 'contenu': '...'})
+   -> Refusé : l'utilisateur n'a pas autorisé cette action.
+
+--- 4. Ce que le modèle reçoit à chaque étape (modèle simulé)
+étape 1 : 2 messages, 529 caractères (system, user)
+étape 2 : 4 messages, 538 caractères (system, user, assistant, tool)
+étape 3 : 6 messages, 689 caractères (system, user, assistant, tool, assistant, tool)
+étape 4 : 8 messages, 694 caractères (system, user, assistant, tool, assistant, tool, assistant, tool)

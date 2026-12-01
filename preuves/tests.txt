@@ -1,0 +1,75 @@
+Python 3.15.1
+test_action_irreversible_acceptee (tests.test_boucle.TestBoucle.test_action_irreversible_acceptee)
+Avec l'accord de l'humain, l'outil s'execute. ... ok
+test_action_irreversible_refusee_par_defaut (tests.test_boucle.TestBoucle.test_action_irreversible_refusee_par_defaut)
+Sans accord humain, ecrire_rapport n'ecrit rien. ... ok
+test_arguments_invalides (tests.test_boucle.TestBoucle.test_arguments_invalides)
+Arguments manquants ou du mauvais type : refuses avant d'executer l'outil. ... ok
+test_budget_de_jetons (tests.test_boucle.TestBoucle.test_budget_de_jetons)
+Chaque etape renvoie toute la conversation : le cout grimpe, le budget coupe. ... ok
+test_enchaine_les_outils_et_renvoie_les_resultats (tests.test_boucle.TestBoucle.test_enchaine_les_outils_et_renvoie_les_resultats)
+Lister, lire, calculer : chaque resultat revient au modele. ... ok
+test_erreur_d_un_outil (tests.test_boucle.TestBoucle.test_erreur_d_un_outil)
+Une exception dans l'outil devient un message, pas un plantage. ... ok
+test_le_prompt_systeme_est_toujours_en_tete (tests.test_boucle.TestBoucle.test_le_prompt_systeme_est_toujours_en_tete)
+Le modele n'a pas de memoire : on lui renvoie le systeme a chaque etape. ... ok
+test_limite_d_etapes (tests.test_boucle.TestBoucle.test_limite_d_etapes)
+Un modele qui ne conclut jamais est arrete par la limite, pas par le prompt. ... ok
+test_outil_inconnu_renvoye_au_modele (tests.test_boucle.TestBoucle.test_outil_inconnu_renvoye_au_modele)
+Un outil invente ne fait pas planter : le modele lit l'erreur et se corrige. ... ok
+test_repetition_detectee (tests.test_boucle.TestBoucle.test_repetition_detectee)
+Le meme appel trois fois de suite : l'agent tourne en rond, on arrete. ... ok
+test_reponse_coupee_n_est_pas_une_reponse (tests.test_boucle.TestBoucle.test_reponse_coupee_n_est_pas_une_reponse)
+Un modele coupe par la limite de longueur ne rend pas de reponse finale. ... ok
+test_reponse_directe (tests.test_boucle.TestBoucle.test_reponse_directe)
+Sans appel d'outil, la premiere reponse est la reponse finale. ... ok
+test_resultat_trop_long_tronque (tests.test_boucle.TestBoucle.test_resultat_trop_long_tronque)
+Un resultat enorme est coupe avant d'aller dans la memoire du modele. ... ok
+test_accord_qui_echoue_vaut_refus (tests.test_corrections.TestCasLimites.test_accord_qui_echoue_vaut_refus)
+Si la demande d'accord leve une exception (pas de clavier), l'action est refusee, sans plantage. ... ok
+test_arguments_json_mal_formes (tests.test_corrections.TestCasLimites.test_arguments_json_mal_formes)
+Des arguments en texte JSON casse ne font pas planter : ils sont refuses, et le modele le lit. ... ok
+test_fichier_env (tests.test_corrections.TestCasLimites.test_fichier_env)
+Le fichier .env est lu, mais une variable du terminal garde la priorite. ... ok
+test_statistiques_ex_aequo (tests.test_corrections.TestCasLimites.test_statistiques_ex_aequo)
+Deux eleves a 18 : les deux sont cites. ... ok
+test_arguments_valides (tests.test_garde_fous.TestArguments.test_arguments_valides)
+Des arguments conformes au schema ne donnent aucune erreur. ... ok
+test_manquant_et_inconnu (tests.test_garde_fous.TestArguments.test_manquant_et_inconnu)
+Argument obligatoire absent, argument invente. ... ok
+test_type_faux (tests.test_garde_fous.TestArguments.test_type_faux)
+Un booleen n'est pas un entier, meme si Python le croit. ... ok
+test_ne_coupe_pas_entre_appel_et_resultat (tests.test_garde_fous.TestMemoire.test_ne_coupe_pas_entre_appel_et_resultat)
+La memoire coupee commence toujours par une question, jamais par un resultat orphelin. ... ok
+test_court_inchange (tests.test_garde_fous.TestTronquer.test_court_inchange)
+Un texte court passe tel quel. ... ok
+test_moyenne (tests.test_outils.TestCalcul.test_moyenne)
+La moyenne de la classe en maths. ... ok
+test_refuse_la_puissance (tests.test_outils.TestCalcul.test_refuse_la_puissance)
+9**9**9 bloquerait la machine : la puissance n'est pas permise. ... ok
+test_refuse_le_code (tests.test_outils.TestCalcul.test_refuse_le_code)
+Pas d'eval : une expression qui appelle du code est refusee. ... ok
+test_lire (tests.test_outils.TestFichiers.test_lire)
+Le CSV est rendu tel quel. ... ok
+test_lister (tests.test_outils.TestFichiers.test_lister)
+Seuls les fichiers du dossier autorise sont visibles. ... ok
+test_sortir_du_dossier_est_refuse (tests.test_outils.TestFichiers.test_sortir_du_dossier_est_refuse)
+« ../ » ne permet pas de lire le code ni un .env. ... ok
+test_chaque_outil_a_un_schema_complet (tests.test_outils.TestSchemas.test_chaque_outil_a_un_schema_complet)
+Le modele ne voit que le schema : nom, description et parametres obligatoires. ... ok
+test_colonne_absente (tests.test_outils.TestStatistiques.test_colonne_absente)
+Une colonne inventee par le modele : l'erreur liste les vraies colonnes. ... ok
+test_hors_du_dossier (tests.test_outils.TestStatistiques.test_hors_du_dossier)
+Le meme enfermement que lire_fichier. ... ok
+test_maths (tests.test_outils.TestStatistiques.test_maths)
+Moyenne, maximum et minimum de la colonne maths, avec le nom des eleves. ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.104s
+
+OK
+
+Python 3.11
+Ran 32 tests in 0.099s
+
+OK
